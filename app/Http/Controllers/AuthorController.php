@@ -1,21 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Models;
 
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
-class AuthorController extends Controller
+class Author extends Model
 {
-    public function index()
-    {
-        $authors = [
-            ['id' => 1, 'name' => 'Andi Prasetyo', 'country' => 'Indonesia'],
-            ['id' => 2, 'name' => 'Budi Santoso', 'country' => 'Indonesia'],
-            ['id' => 3, 'name' => 'Citra Ayu', 'country' => 'Indonesia'],
-            ['id' => 4, 'name' => 'Dewi Lestari', 'country' => 'Indonesia'],
-            ['id' => 5, 'name' => 'Eko Nugroho', 'country' => 'Indonesia'],
-        ];
+    use HasFactory;
 
-        return response()->json($authors);
-    }
+    protected $fillable = ['name', 'country'];
 }
